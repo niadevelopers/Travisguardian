@@ -13,6 +13,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <style>
     :root {
       --navy: #0B1F3A; --navy-soft: #13294B; --teal: #0FB5A6;
@@ -211,8 +214,10 @@
         <h2 id="license">2. License Grant</h2>
         <p>
           Upon payment of the applicable fee and activation of your copy of TRAVIS, Travis
-          Guardian grants you a <strong>personal, non-exclusive, non-transferable, lifetime license</strong>
-          to use TRAVIS on devices you own or control.
+          Guardian grants you a <strong>personal, non-exclusive, non-transferable license</strong>
+          to use TRAVIS on devices you own or control. The license is
+          <strong>lifetime</strong> for one-time purchasers and <strong>renewable monthly</strong>
+          for monthly subscribers.
         </p>
         <p>You may NOT:</p>
         <ul>
@@ -225,7 +230,7 @@
 
         <h2 id="activation">3. Activation</h2>
         <p>
-          TRAVIS is a licensed product requiring a one-time activation code issued by an
+          TRAVIS is a licensed product requiring an activation code issued by an
           administrator. Activation is tied to a device fingerprint (a one-way cryptographic
           hash) as described in our <a href="security.html" class="inline">Security page</a>.
         </p>
@@ -247,12 +252,15 @@
 
         <h2 id="payment">5. Payment &amp; Pricing</h2>
         <p>
-          TRAVIS is sold as a <strong>one-time purchase</strong>.With optional monthly subscription available.  The current price is
-          <strong>KES 999</strong> for lifetime access, including all future updates.
+          TRAVIS is available as a <strong>one-time purchase</strong> for lifetime access, or as
+          a <strong>monthly subscription</strong>. The current lifetime price is
+          <strong>KES 6,000</strong>, including all future updates. Monthly subscriptions are
+          <strong>KES 200/month (Personal)</strong> and <strong>KES 250/month (Business)</strong>.
         </p>
         <ul>
           <li>Payment may be made via M-Pesa, bank transfer, or other methods we designate.</li>
-          <li>Prices are in Kenyan Shillings (KES) and may change for future buyers. Your locked-in price at purchase is permanent.</li>
+          <li>Prices are in Kenyan Shillings (KES) and may change for future buyers. Your locked-in price at purchase is permanent for the term you purchased.</li>
+          <li>Monthly subscriptions renew automatically unless cancelled. You may cancel at any time to stop future billing.</li>
           <li>Refunds are governed by our <a href="refund.html" class="inline">Refund Policy</a>.</li>
         </ul>
 
@@ -287,7 +295,8 @@
         </p>
         <p>
           Our total aggregate liability to you for any claim arising out of these Terms shall
-          not exceed the amount you paid for TRAVIS (KES 999 or equivalent).
+          not exceed the amount you paid for TRAVIS (KES 6,000 for lifetime, or the total
+          subscription fees paid in the 12 months preceding the claim).
         </p>
 
         <h2 id="termination">9. Termination</h2>
@@ -311,7 +320,7 @@
         <ul>
           <li><strong>Email:</strong> <a href="mailto:jobisaacmaina22@gmail.com" class="inline">legal@travisguardian</a></li>
           <li><strong>Support:</strong> <a href="mailto:jobisaacmaina22@gmail.com" class="inline">support@travisguardian</a></li>
-          <li><strong>Location:</strong> Nairobi, Kenya 🇰🇪</li>
+          <li><strong>Location:</strong> Nairobi, Kenya</li>
         </ul>
 
       </div>
@@ -349,7 +358,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -359,7 +368,9 @@
     const links = document.getElementById('navLinks');
     toggle?.addEventListener('click', () => links.classList.toggle('open'));
   </script>
-
+  <script>
+    lucide.createIcons();
+  </script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -368,7 +379,7 @@
         .catch((err) => console.warn('[SW] Registration failed:', err));
     });
   }
-</script>
+  </script>
     <script src="theme.js"></script>
 </body>
 </html>
