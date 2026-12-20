@@ -28,6 +28,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <!-- Structured Data -->
   <script type="application/ld+json">
   {
@@ -236,7 +239,6 @@
       border-radius: 8px;
       background: var(--bg-alt);
       display: grid; place-items: center;
-      font-size: 15px;
       color: var(--text-muted);
       transition: background .15s ease, color .15s ease;
     }
@@ -244,6 +246,7 @@
       background: var(--navy);
       color: #fff;
     }
+    .person .socials a i { width: 16px; height: 16px; }
 
     /* Advisors row — 2-up */
     .advisor {
@@ -444,9 +447,9 @@
             offline-first, privacy-first, and designed for real life.
           </p>
           <div class="socials">
-            <a href="https://x.com/niadevelopers" target="_blank" rel="noopener" aria-label="X (Twitter)">𝕏</a>
-            <a href="https://wa.me/254140438390" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
-            <a href="mailto:jobisaacmaina22@gmail.com" aria-label="Email">✉</a>
+            <a href="https://x.com/niadevelopers" target="_blank" rel="noopener" aria-label="X (Twitter)"><i data-lucide="twitter"></i></a>
+            <a href="https://wa.me/254140438390" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+            <a href="mailto:jobisaacmaina22@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
           </div>
         </div>
       </div>
@@ -663,7 +666,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -678,7 +681,9 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-
+  <script>
+    lucide.createIcons();
+  </script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -687,7 +692,7 @@
         .catch((err) => console.warn('[SW] Registration failed:', err));
     });
   }
-</script>
+  </script>
     <script src="theme.js"></script>
 </body>
 </html>
