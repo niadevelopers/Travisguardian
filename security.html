@@ -28,6 +28,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <!-- Structured Data: WebPage about Data Protection -->
   <script type="application/ld+json">
   {
@@ -150,9 +153,10 @@
       border-radius: 22px;
       background: linear-gradient(135deg, var(--teal), var(--green));
       display: grid; place-items: center;
-      font-size: 42px; color: #fff;
+      color: #fff;
       box-shadow: 0 16px 40px rgba(15,181,166,.35);
     }
+    .hero-shield i { width: 42px; height: 42px; stroke-width: 2; }
 
     /* Sections */
     section { padding: 80px 0; }
@@ -187,10 +191,11 @@
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .card .icon {
       width: 44px; height: 44px; border-radius: 10px;
-      display: grid; place-items: center; font-size: 20px;
+      display: grid; place-items: center;
       background: rgba(15,181,166,.10); color: var(--teal);
       margin-bottom: 16px;
     }
+    .card .icon i { width: 22px; height: 22px; }
     .card h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; letter-spacing: -.01em; }
     .card p { color: var(--text-muted); font-size: 15px; }
 
@@ -258,19 +263,22 @@
       border-color: #F5D97A;
       border-style: dashed;
     }
-    .arch-box .icon { font-size: 26px; margin-bottom: 8px; }
+    .arch-box .icon {
+      margin-bottom: 8px;
+      display: flex; justify-content: center;
+    }
+    .arch-box .icon i { width: 26px; height: 26px; color: var(--teal); }
+    .arch-box.ghost .icon i { color: #B45309; }
     .arch-box h4 { color: var(--navy); font-size: 15px; margin-bottom: 4px; }
     .arch-box p { color: var(--text-muted); font-size: 13px; }
 
     .arch-arrow {
-      font-size: 24px;
-      color: var(--teal);
       text-align: center;
       font-weight: 800;
+      display: flex; justify-content: center;
     }
-    .arch-arrow.blocked {
-      color: #C2410C;
-    }
+    .arch-arrow i { width: 24px; height: 24px; color: var(--teal); }
+    .arch-arrow.blocked i { color: #C2410C; }
 
     /* Fingerprint / activation explainer */
     .explainer {
@@ -439,7 +447,7 @@
   <!-- ================= PAGE HERO ================= -->
   <section class="page-hero">
     <div class="container">
-      <div class="hero-shield">🔒</div>
+      <div class="hero-shield"><i data-lucide="shield"></i></div>
       <div class="kicker">Security &amp; Privacy</div>
       <h1>Your data never leaves your device.</h1>
       <p>
@@ -470,37 +478,37 @@
       <div class="section-head">
         <div class="kicker">Our Promises</div>
         <h2>What privacy means at Travis Guardian.</h2>
-        <p>Five commitments we build by, and will never break.</p>
+        <p>Six commitments we build by, and will never break.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <div class="icon">📵</div>
+          <div class="icon"><i data-lucide="wifi-off"></i></div>
           <h3>Offline by default</h3>
           <p>TRAVIS doesn't need an internet connection — for anything. Your finances work at home, upcountry, or abroad — anywhere.</p>
         </div>
         <div class="card">
-          <div class="icon">🔒</div>
+          <div class="icon"><i data-lucide="lock"></i></div>
           <h3>Local data only</h3>
           <p>Every transaction, budget, and report lives on your device. We never transmit, copy, or back up your data to any server we control.</p>
         </div>
         <div class="card">
-          <div class="icon">🏦</div>
+          <div class="icon"><i data-lucide="landmark"></i></div>
           <h3>No bank login</h3>
           <p>We never ask for your bank credentials, M-Pesa PIN, or account passwords. You record transactions yourself — we never see your accounts.</p>
         </div>
         <div class="card">
-          <div class="icon">🚫</div>
+          <div class="icon"><i data-lucide="ban"></i></div>
           <h3>No third-party sharing</h3>
           <p>We don't sell, rent, or share your data with advertisers, data brokers, or anyone else. There is nothing to share — it's not ours to share.</p>
         </div>
         <div class="card">
-          <div class="icon">🙅</div>
+          <div class="icon"><i data-lucide="user-x"></i></div>
           <h3>No account needed</h3>
           <p>You don't create a TRAVIS account with an email or password. Your device is the account — and you control it completely.</p>
         </div>
         <div class="card">
-          <div class="icon">🗑️</div>
+          <div class="icon"><i data-lucide="trash-2"></i></div>
           <h3>Delete means delete</h3>
           <p>If you uninstall TRAVIS or clear its data, it's gone. No hidden copies, no lingering records, no "just in case" backups.</p>
         </div>
@@ -520,13 +528,13 @@
       <div class="arch">
         <div class="arch-row">
           <div class="arch-box primary">
-            <div class="icon">📱</div>
+            <div class="icon"><i data-lucide="smartphone"></i></div>
             <h4>Your Device</h4>
             <p>TRAVIS app + your data</p>
           </div>
-          <div class="arch-arrow blocked">✕</div>
+          <div class="arch-arrow blocked"><i data-lucide="x"></i></div>
           <div class="arch-box ghost">
-            <div class="icon">☁️</div>
+            <div class="icon"><i data-lucide="cloud-off"></i></div>
             <h4>Travis Guardian Servers</h4>
             <p>We hold no financial data</p>
           </div>
@@ -534,13 +542,13 @@
 
         <div class="arch-row">
           <div class="arch-box primary">
-            <div class="icon">💾</div>
+            <div class="icon"><i data-lucide="hard-drive"></i></div>
             <h4>Local Storage</h4>
             <p>Encrypted, on-device database</p>
           </div>
-          <div class="arch-arrow">→</div>
+          <div class="arch-arrow"><i data-lucide="arrow-right"></i></div>
           <div class="arch-box primary">
-            <div class="icon">📊</div>
+            <div class="icon"><i data-lucide="bar-chart-3"></i></div>
             <h4>Your Reports &amp; Advice</h4>
             <p>Generated on your device</p>
           </div>
@@ -548,13 +556,13 @@
 
         <div class="arch-row">
           <div class="arch-box primary">
-            <div class="icon">🧠</div>
+            <div class="icon"><i data-lucide="brain"></i></div>
             <h4>AI Advisory Engine</h4>
             <p>Runs locally, no API calls</p>
           </div>
-          <div class="arch-arrow">→</div>
+          <div class="arch-arrow"><i data-lucide="arrow-right"></i></div>
           <div class="arch-box primary">
-            <div class="icon">🔮</div>
+            <div class="icon"><i data-lucide="crystal-ball"></i></div>
             <h4>Prediction Engine</h4>
             <p>Analyzes your data on-device</p>
           </div>
@@ -687,7 +695,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -702,7 +710,9 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-
+  <script>
+    lucide.createIcons();
+  </script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -711,7 +721,7 @@
         .catch((err) => console.warn('[SW] Registration failed:', err));
     });
   }
-</script>
+  </script>
     <script src="theme.js"></script>
 </body>
 </html>
