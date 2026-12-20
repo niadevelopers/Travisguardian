@@ -13,6 +13,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <style>
     :root {
       --navy: #0B1F3A; --navy-soft: #13294B; --teal: #0FB5A6;
@@ -238,14 +241,17 @@
         <p>
           We want you to be satisfied with TRAVIS. Because TRAVIS is a digital product delivered
           instantly and activated to your device, refunds are limited — but we're committed to
-          resolving any issues you experience fairly.
+          resolving any issues you experience fairly. This policy applies to both our one-time
+          lifetime purchase (KES 6,000) and our monthly subscription plans (KES 200/month Personal,
+          KES 250/month Business).
         </p>
 
         <div class="callout">
           <p>
             <strong>In short:</strong> You may request a refund within <strong>7 days</strong>
             of purchase <strong>only if</strong> your activation code was never issued or the app
-            fails to function despite our support team's help.
+            fails to function despite our support team's help. Monthly subscriptions can be cancelled
+            at any time to stop future billing.
           </p>
         </div>
 
@@ -280,6 +286,11 @@
               <td class="yes">✔ Yes</td>
               <td>Reported within 7 days with proof</td>
             </tr>
+            <tr>
+              <td>Monthly subscription billed after cancellation</td>
+              <td class="yes">✔ Yes</td>
+              <td>Reported within 7 days of the erroneous charge</td>
+            </tr>
           </tbody>
         </table>
 
@@ -299,6 +310,7 @@
             <tr><td>You lost your device or deleted the app</td><td class="no">✘ No</td></tr>
             <tr><td>You disagree with the AI advisor's suggestions</td><td class="no">✘ No</td></tr>
             <tr><td>You attempted to bypass activation or violate our Terms</td><td class="no">✘ No</td></tr>
+            <tr><td>Partial-month refund for an active monthly subscription already in use</td><td class="no">✘ No</td></tr>
           </tbody>
         </table>
 
@@ -344,7 +356,7 @@
         <ul>
           <li><strong>Refund requests:</strong> <a href="mailto:jobisaacmaina22@gmail.com" class="inline">support@travisguardian</a></li>
           <li><strong>Legal escalation:</strong> <a href="mailto:jobisaacmaina22@gmail.com" class="inline">legal@travisguardian</a></li>
-          <li><strong>Location:</strong> Nairobi, Kenya 🇰🇪</li>
+          <li><strong>Location:</strong> Nairobi, Kenya</li>
         </ul>
 
       </div>
@@ -382,7 +394,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -392,7 +404,9 @@
     const links = document.getElementById('navLinks');
     toggle?.addEventListener('click', () => links.classList.toggle('open'));
   </script>
-
+  <script>
+    lucide.createIcons();
+  </script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -401,7 +415,7 @@
         .catch((err) => console.warn('[SW] Registration failed:', err));
     });
   }
-</script>
+  </script>
     <script src="theme.js"></script>
 </body>
 </html>
