@@ -4,29 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Pricing — KES 999 Lifetime | Travis Guardian</title>
+  <title>Pricing — KES 6,000 Lifetime or from KES 200/mo | Travis Guardian</title>
 <meta name="google-adsense-account" content="ca-pub-1316754501583523">
   
-  <meta name="description" content="TRAVIS pricing: KES 999 one-time, lifetime access. No monthly fees. Business + Personal modules, AI advisor, offline mode, all devices. Save KES 36,000+ per year vs subscriptions." />
+  <meta name="description" content="TRAVIS pricing: KES 6,000 one-time lifetime access, or KES 200/month (Personal) and KES 250/month (Business). Business + Personal modules, AI advisor, offline mode, all devices." />
   <meta name="keywords" content="TRAVIS pricing, TRAVIS app price, Kenya finance app, one-time purchase finance app, offline finance app price, M-Pesa finance app" />
   <meta name="author" content="Travis Guardian" />
   <meta name="theme-color" content="#0B1F3A" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="product" />
-  <meta property="og:title" content="Pricing — KES 999 Lifetime | Travis Guardian" />
-  <meta property="og:description" content="One-time purchase. Lifetime access. No monthly fees. Ever." />
+  <meta property="og:title" content="Pricing — KES 6,000 Lifetime | Travis Guardian" />
+  <meta property="og:description" content="One-time purchase (KES 6,000) or monthly plans from KES 200. Lifetime access, no hidden fees." />
   <meta property="og:url" content="https://travisguardian.vercel.app/pricing.html" />
   <meta property="og:image" content="https://travisguardian.vercel.app/travis_192.png" />
   <meta property="og:site_name" content="Travis Guardian" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pricing — KES 999 Lifetime | Travis Guardian" />
-  <meta name="twitter:description" content="One-time purchase. Lifetime access. No monthly fees." />
+  <meta name="twitter:title" content="Pricing — KES 6,000 Lifetime | Travis Guardian" />
+  <meta name="twitter:description" content="One-time purchase (KES 6,000) or monthly plans from KES 200." />
 
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <!-- Structured Data: Product + Offer -->
   <script type="application/ld+json">
@@ -34,19 +37,38 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "TRAVIS — Financial Intelligence System",
-    "description": "A 100% offline financial intelligence system for Kenya. Business + Personal modules, AI advisory, forecasting, one-time purchase.",
+    "description": "A 100% offline financial intelligence system for Kenya. Business + Personal modules, AI advisory, forecasting. One-time KES 6,000 lifetime purchase or monthly subscriptions from KES 200.",
     "brand": {
       "@type": "Brand",
       "name": "Travis Guardian"
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "999",
-      "priceCurrency": "KES",
-      "availability": "https://schema.org/InStock",
-      "url": "https://travisguardian.vercel.app/pricing.html",
-      "priceValidUntil": "2026-12-31"
-    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Lifetime Access",
+        "price": "6000",
+        "priceCurrency": "KES",
+        "availability": "https://schema.org/InStock",
+        "url": "https://travisguardian.vercel.app/pricing.html",
+        "priceValidUntil": "2026-12-31"
+      },
+      {
+        "@type": "Offer",
+        "name": "Personal Monthly",
+        "price": "200",
+        "priceCurrency": "KES",
+        "availability": "https://schema.org/InStock",
+        "url": "https://travisguardian.vercel.app/pricing.html"
+      },
+      {
+        "@type": "Offer",
+        "name": "Business Monthly",
+        "price": "250",
+        "priceCurrency": "KES",
+        "availability": "https://schema.org/InStock",
+        "url": "https://travisguardian.vercel.app/pricing.html"
+      }
+    ],
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
@@ -168,28 +190,39 @@
     }
     .section-head p { color: var(--text-muted); font-size: 17px; }
 
-    /* Pricing card */
+    /* Pricing grid */
     .pricing-wrap {
       display: grid;
-      grid-template-columns: 1fr;
-      max-width: 620px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1080px;
       margin: 0 auto;
+      align-items: stretch;
     }
+    @media (max-width: 900px) { .pricing-wrap { grid-template-columns: 1fr; max-width: 560px; } }
 
     .price-card {
       background: #fff;
       border: 2px solid var(--navy);
       border-radius: 22px;
-      padding: 44px 36px;
+      padding: 40px 32px;
       box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .price-card::before {
       content: "";
       position: absolute; top: 0; left: 0; right: 0;
       height: 6px;
       background: linear-gradient(90deg, var(--teal), var(--green));
+    }
+    .price-card.featured {
+      border-color: var(--teal);
+    }
+    .price-card.featured::before {
+      background: linear-gradient(90deg, var(--gold), #F59E0B);
     }
     .price-card .badge {
       position: absolute;
@@ -208,7 +241,7 @@
       margin-bottom: 8px;
     }
     .price-card h3 {
-      font-size: 26px;
+      font-size: 22px;
       color: var(--navy);
       letter-spacing: -.02em;
       margin-bottom: 8px;
@@ -216,29 +249,35 @@
     }
     .price-card .subtitle {
       color: var(--text-muted);
-      font-size: 15.5px;
-      margin-bottom: 26px;
+      font-size: 15px;
+      margin-bottom: 22px;
     }
     .price-amount {
       display: flex;
       align-items: baseline;
       gap: 10px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .price-amount .amount {
-      font-size: 52px;
+      font-size: 44px;
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -.04em;
       line-height: 1;
     }
     .price-amount .currency {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--navy);
     }
-    .price-amount .strike {
+    .price-amount .period {
       font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .price-amount .strike {
+      font-size: 15px;
       color: var(--text-muted);
       text-decoration: line-through;
     }
@@ -246,8 +285,10 @@
       font-size: 14px;
       color: var(--green);
       font-weight: 600;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 6px;
     }
+    .price-note i { width: 16px; height: 16px; }
 
     .price-card .btn {
       width: 100%;
@@ -256,21 +297,21 @@
     }
 
     .price-includes {
-      margin-top: 32px;
-      padding-top: 28px;
+      margin-top: 26px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
     }
     .price-includes h4 {
       font-size: 13px; font-weight: 700;
       letter-spacing: .1em; text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .price-includes ul { list-style: none; }
     .price-includes ul li {
-      display: flex; gap: 12px; align-items: flex-start;
-      padding: 8px 0;
-      font-size: 15.5px;
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 6px 0;
+      font-size: 15px;
       color: var(--text);
     }
     .price-includes ul li::before {
@@ -377,8 +418,11 @@
       box-shadow: var(--shadow-sm);
     }
     .warning-banner .icon {
-      font-size: 28px;
       flex-shrink: 0;
+      display: flex; align-items: center;
+    }
+    .warning-banner .icon i {
+      width: 28px; height: 28px; color: #B45309;
     }
     .warning-banner h3 {
       color: var(--navy);
@@ -414,7 +458,11 @@
       transition: transform .18s ease, box-shadow .18s ease;
     }
     .pay-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .pay-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .pay-card .icon {
+      margin-bottom: 12px;
+      display: flex; justify-content: center;
+    }
+    .pay-card .icon i { width: 32px; height: 32px; color: var(--teal); }
     .pay-card h4 {
       color: var(--navy);
       font-size: 16px;
@@ -556,30 +604,32 @@
   <section class="page-hero">
     <div class="container">
       <div class="kicker">Pricing</div>
-      <h1>Pay once. Use forever.</h1>
+      <h1>Pay once. Use forever. Or go monthly.</h1>
       <p>
-       Available monthly fees option. No hidden charges. Buy TRAVIS once
-        and own it for life — including all future updates.
+        Choose the one-time lifetime purchase or a low monthly subscription —
+        no hidden charges. Buy TRAVIS once and own it for life, including all future updates.
       </p>
     </div>
   </section>
 
-  <!-- ================= PRICING CARD ================= -->
+  <!-- ================= PRICING CARDS ================= -->
   <section class="reveal">
     <div class="container">
       <div class="pricing-wrap">
-        <div class="price-card">
-          <span class="badge">Launch Price</span>
+
+        <!-- Lifetime -->
+        <div class="price-card featured">
+          <span class="badge">Best Value</span>
           <div class="plan-name">Lifetime Access</div>
           <h3>TRAVIS Financial Intelligence</h3>
           <p class="subtitle">Everything included. Yours forever.</p>
 
           <div class="price-amount">
             <span class="currency">KES</span>
-            <span class="amount">999</span>
-            <span class="strike">KES 12,000/yr</span>
+            <span class="amount">6,000</span>
+            <span class="strike">KES 999</span>
           </div>
-          <div class="price-note">💚 Save KES 36,000+ per year vs subscriptions</div>
+          <div class="price-note"><i data-lucide="heart"></i> Founder v0.9 was KES 999 — v1.0 is KES 6,000</div>
 
           <a href="https://travis-three.vercel.app" class="btn btn-teal" target="_blank" rel="noopener">
             Launch TRAVIS App →
@@ -602,6 +652,74 @@
             </ul>
           </div>
         </div>
+
+        <!-- Personal Monthly -->
+        <div class="price-card">
+          <div class="plan-name">Personal</div>
+          <h3>TRAVIS Monthly — Personal</h3>
+          <p class="subtitle">For individuals and households.</p>
+
+          <div class="price-amount">
+            <span class="currency">KES</span>
+            <span class="amount">200</span>
+            <span class="period">/month</span>
+          </div>
+          <div class="price-note"><i data-lucide="calendar"></i> Cancel anytime</div>
+
+          <a href="https://travis-three.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">
+            Start Personal Plan →
+          </a>
+          <a href="contact.html" class="btn btn-ghost">Contact Sales</a>
+
+          <div class="price-includes">
+            <h4>What's Included</h4>
+            <ul>
+              <li>Personal Account Module — full access</li>
+              <li>AI Financial Advisor — unlimited advice</li>
+              <li>Future Prediction Engine — all forecasts</li>
+              <li>All device types — phone, tablet, PC, Mac</li>
+              <li>Offline mode — no internet ever needed</li>
+              <li>Local data storage — your privacy protected</li>
+              <li>PDF report generation</li>
+              <li>M-Pesa transaction tracking</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Business Monthly -->
+        <div class="price-card">
+          <div class="plan-name">Business</div>
+          <h3>TRAVIS Monthly — Business</h3>
+          <p class="subtitle">For shops, SMEs, chamas &amp; orgs.</p>
+
+          <div class="price-amount">
+            <span class="currency">KES</span>
+            <span class="amount">250</span>
+            <span class="period">/month</span>
+          </div>
+          <div class="price-note"><i data-lucide="calendar"></i> Cancel anytime</div>
+
+          <a href="https://travis-three.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">
+            Start Business Plan →
+          </a>
+          <a href="contact.html" class="btn btn-ghost">Contact Sales</a>
+
+          <div class="price-includes">
+            <h4>What's Included</h4>
+            <ul>
+              <li>Business Account Module — full access</li>
+              <li>Personal Account Module — full access</li>
+              <li>AI Financial Advisor — unlimited advice</li>
+              <li>Future Prediction Engine — all forecasts</li>
+              <li>All device types — phone, tablet, PC, Mac</li>
+              <li>Offline mode — no internet ever needed</li>
+              <li>Local data storage — your privacy protected</li>
+              <li>PDF report generation</li>
+              <li>M-Pesa transaction tracking</li>
+            </ul>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -612,12 +730,12 @@
       <div class="section-head">
         <div class="kicker">The Math</div>
         <h2>Why one-time beats monthly.</h2>
-        <p>Compare TRAVIS to a typical monthly subscription over time.</p>
+        <p>Compare TRAVIS lifetime access to a typical monthly subscription over time.</p>
       </div>
 
       <div class="savings">
         <div class="savings-card">
-          <div class="num">KES 999</div>
+          <div class="num">KES 6,000</div>
           <div class="label">TRAVIS — one-time, lifetime</div>
         </div>
         <div class="savings-card">
@@ -625,13 +743,14 @@
           <div class="label">Typical app — per year (KES 500/mo)</div>
         </div>
         <div class="savings-card">
-          <div class="num green">KES 36,000+</div>
+          <div class="num green">KES 30,000+</div>
           <div class="label">Saved over 6 years vs subscriptions</div>
         </div>
       </div>
 
       <p style="text-align:center; color:var(--text-muted); margin-top: 28px; font-size:15px;">
-        At KES 1000/month others charge, TRAVIS pays for itself in under 2 months.
+        At KES 500/month, the one-time KES 6,000 lifetime purchase pays for itself in 12 months —
+        then keeps saving you every month after.
       </p>
     </div>
   </section>
@@ -650,8 +769,8 @@
           <thead>
             <tr>
               <th>Feature</th>
-              <th>TRAVIS (KES 999 once)</th>
-              <th>Subscription (KES 1000/mo)</th>
+              <th>TRAVIS (KES 6,000 once)</th>
+              <th>Subscription (KES 500/mo)</th>
               <th>Manual (Excel/Paper)</th>
             </tr>
           </thead>
@@ -662,7 +781,7 @@
             <tr><td>M-Pesa tracking</td><td class="yes">✔ Yes</td><td class="yes">✔ Yes</td><td class="no">✘ Manual</td></tr>
             <tr><td>Data on your device only</td><td class="yes">✔ Yes</td><td class="no">✘ Cloud only</td><td class="yes">✔ Yes</td></tr>
             <tr><td>No accounting knowledge needed</td><td class="yes">✔ Yes</td><td class="no">✘ Complex</td><td class="no">✘ Requires skill</td></tr>
-            <tr><td>6-year total cost</td><td class="travis">KES 999</td><td class="no">KES 36,000+</td><td class="some">Time + errors</td></tr>
+            <tr><td>6-year total cost</td><td class="travis">KES 6,000</td><td class="no">KES 36,000+</td><td class="some">Time + errors</td></tr>
           </tbody>
         </table>
       </div>
@@ -673,18 +792,19 @@
   <section class="alt reveal">
     <div class="container">
       <div class="warning-banner">
-        <div class="icon">⚠️</div>
+        <div class="icon"><i data-lucide="alert-triangle"></i></div>
         <div>
-          <h3>Introductory Price — Expiring Soon</h3>
+          <h3>Price Update — v1.0 Pricing</h3>
           <p>
-            The current price of <strong>KES 999</strong> is our launch offer. When the next
-            batch of users hits our platform, this price will increase permanently.
+            TRAVIS v1.0 is now <strong>KES 6,000</strong> for lifetime access (the founder
+            v0.9 launch price was KES 999). Monthly subscriptions are also available at
+            <strong>KES 200/month (Personal)</strong> and <strong>KES 250/month (Business)</strong>.
           </p>
           <p>
-            Users who purchase now <strong>lock in lifetime access at this price — forever</strong>.
+            Users who purchase the lifetime plan now <strong>lock in lifetime access at KES 6,000 — forever</strong>.
           </p>
           <p>
-            <strong>Early buyers also get:</strong> priority access to new features, direct access to
+            <strong>Lifetime buyers also get:</strong> priority access to new features, direct access to
             the development team, guaranteed price lock, and your feature requests considered first.
           </p>
         </div>
@@ -703,19 +823,19 @@
 
       <div class="pay-grid">
         <div class="pay-card">
-          <div class="icon">📱</div>
+          <div class="icon"><i data-lucide="smartphone"></i></div>
           <h4>M-Pesa</h4>
           <p>Send to the number below and use your phone number as reference.</p>
           <div class="detail">+254714063137</div>
         </div>
         <div class="pay-card">
-          <div class="icon">🏦</div>
+          <div class="icon"><i data-lucide="landmark"></i></div>
           <h4>Bank Transfer</h4>
           <p>For bulk or business purchases. Contact us for account details.</p>
           <div class="detail"><a href="contact.html" style="color:var(--teal);">Request details →</a></div>
         </div>
         <div class="pay-card">
-          <div class="icon">✉️</div>
+          <div class="icon"><i data-lucide="mail"></i></div>
           <h4>Contact Sales</h4>
           <p>Chamas, SACCOs, SMEs, and organizations — talk to us directly.</p>
           <div class="detail"><a href="mailto:jobisaacmaina22@gmail.com" style="color:var(--teal);">sales@travisguardian</a></div>
@@ -735,8 +855,13 @@
 
       <div class="faq">
         <details class="faq-item">
-          <summary>Is KES 999 really a one-time payment?</summary>
-          <p>Yes. You pay KES 999 once and get lifetime access to TRAVIS — including all future updates. There are also available  monthly fees option, and no hidden costs.</p>
+          <summary>Is KES 6,000 really a one-time payment?</summary>
+          <p>Yes. You pay KES 6,000 once and get lifetime access to TRAVIS — including all future updates. There are also monthly subscription options (KES 200/month Personal, KES 250/month Business), with no hidden costs.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What happened to the KES 999 price?</summary>
+          <p>KES 999 was the founder v0.9 launch price. TRAVIS is now at v1.0, which is why the lifetime price is KES 6,000. Existing v0.9 purchasers keep their access.</p>
         </details>
 
         <details class="faq-item">
@@ -776,7 +901,7 @@
 
         <details class="faq-item">
           <summary>How do I activate TRAVIS after paying?</summary>
-          <p>After payment you'll receive an activation code from our team. Enter it during first launch to unlock lifetime access on your device.</p>
+          <p>After payment you'll receive an activation code from our team. Enter it during first launch to unlock access on your device — whether you chose lifetime or a monthly plan.</p>
         </details>
       </div>
     </div>
@@ -786,10 +911,10 @@
   <section>
     <div class="container">
       <div class="cta-banner reveal">
-        <h2>Lock in lifetime access at KES 999.</h2>
+        <h2>Lock in lifetime access at KES 6,000.</h2>
         <p>
-          This launch price won't last. Buy once, own forever — and start seeing
-          your money clearly today.
+          Prefer a lighter commitment? Monthly plans start at KES 200 —
+          pick whichever works for you and start seeing your money clearly today.
         </p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
           <a href="https://trv.co.ke" class="btn btn-primary" target="_blank" rel="noopener">Launch TRAVIS App →</a>
@@ -831,7 +956,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -846,7 +971,9 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-
+  <script>
+    lucide.createIcons();
+  </script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -855,7 +982,7 @@
         .catch((err) => console.warn('[SW] Registration failed:', err));
     });
   }
-</script>
+  </script>
     <script src="theme.js"></script>
 </body>
 </html>
