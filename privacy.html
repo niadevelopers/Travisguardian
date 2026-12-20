@@ -13,6 +13,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <style>
     :root {
       --navy: #0B1F3A; --navy-soft: #13294B; --teal: #0FB5A6;
@@ -312,7 +315,7 @@
         <ul>
           <li><strong>Email:</strong> <a href="mailto:jobisaacmaina22@gmail.com" class="inline">privacy@travisguardian</a></li>
           <li><strong>General:</strong> <a href="mailto:jobisaacmaina22@gmail.com" class="inline">hello@travisguardian</a></li>
-          <li><strong>Location:</strong> Nairobi, Kenya 🇰🇪</li>
+          <li><strong>Location:</strong> Nairobi, Kenya</li>
         </ul>
 
       </div>
@@ -350,7 +353,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -360,6 +363,9 @@
     const links = document.getElementById('navLinks');
     toggle?.addEventListener('click', () => links.classList.toggle('open'));
   </script>
-    <script src="theme.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
