@@ -28,6 +28,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <!-- Structured Data: AboutPage + Organization -->
   <script type="application/ld+json">
   {
@@ -200,10 +203,18 @@
     .story-visual .stat .num {
       font-size: 30px; font-weight: 800;
       color: var(--teal); letter-spacing: -.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .story-visual .stat .num .strike {
+      text-decoration: line-through;
+      opacity: .55;
+      font-size: 20px;
+      font-weight: 600;
     }
     .story-visual .stat .label {
       font-size: 14px; color: rgba(255,255,255,.7); margin-top: 4px;
     }
+    .story-visual .stat .num i { width: 26px; height: 26px; }
 
     /* Values grid */
     .grid-3 {
@@ -222,10 +233,11 @@
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .card .icon {
       width: 44px; height: 44px; border-radius: 10px;
-      display: grid; place-items: center; font-size: 20px;
+      display: grid; place-items: center;
       background: rgba(15,181,166,.10); color: var(--teal);
       margin-bottom: 16px;
     }
+    .card .icon i { width: 22px; height: 22px; }
     .card h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; letter-spacing: -.01em; }
     .card p { color: var(--text-muted); font-size: 15px; }
 
@@ -285,7 +297,11 @@
       display: grid; place-items: center;
     }
     .hq-map .pin {
-      font-size: 64px; margin-bottom: 16px;
+      margin-bottom: 16px;
+      display: flex; justify-content: center;
+    }
+    .hq-map .pin i {
+      width: 64px; height: 64px; color: var(--teal); stroke-width: 1.6;
     }
     .hq-map h3 { color: var(--navy); font-size: 22px; margin-bottom: 6px; }
     .hq-map p { color: var(--text-muted); font-size: 15px; }
@@ -407,8 +423,8 @@
         </p>
         <p>
           So we built <strong>TRAVIS</strong> — a financial intelligence system that lives
-          entirely on your device, costs a one-time fee, and advises you like a personal CFO.
-          No internet. No monthly bills. No accounting degree required.
+          entirely on your device, offers flexible one-time or monthly plans, and advises
+          you like a personal CFO. No internet required. No accounting degree required.
         </p>
       </div>
 
@@ -418,15 +434,22 @@
           <div class="label">Offline — no internet ever required</div>
         </div>
         <div class="stat">
-          <div class="num">KES 999</div>
-          <div class="label">One-time, lifetime purchase</div>
+          <div class="num">
+            <i data-lucide="tag"></i>
+            <span class="strike">KES 999</span>
+            KES 6,000
+          </div>
+          <div class="label">One-time, lifetime purchase (founder v0.9 was KES 999)</div>
         </div>
         <div class="stat">
-          <div class="num">250</div>
-          <div class="label">Monthly fees.</div>
+          <div class="num">
+            <i data-lucide="calendar"></i>
+            KES 200<span style="font-size:18px; font-weight:600; opacity:.8;">/mo</span>
+          </div>
+          <div class="label">Personal subscription · KES 250/mo for Business</div>
         </div>
         <div class="stat">
-          <div class="num">🇰🇪</div>
+          <div class="num"><i data-lucide="map-pin"></i></div>
           <div class="label">Built in Kenya, for Kenya</div>
         </div>
       </div>
@@ -444,17 +467,17 @@
 
       <div class="grid-3">
         <div class="card">
-          <div class="icon">🎯</div>
+          <div class="icon"><i data-lucide="target"></i></div>
           <h3>Our Mission</h3>
           <p>To give every Kenyan — regardless of income, location, or education — the financial clarity and intelligence that was once reserved for corporations with CFOs.</p>
         </div>
         <div class="card">
-          <div class="icon">🔭</div>
+          <div class="icon"><i data-lucide="telescope"></i></div>
           <h3>Our Vision</h3>
           <p>A financially literate East Africa where no one is caught off guard by their own money, and every shilling has direction.</p>
         </div>
         <div class="card">
-          <div class="icon">⚖️</div>
+          <div class="icon"><i data-lucide="scale"></i></div>
           <h3>Our Promise</h3>
           <p>Your data stays on your device. We will never sell it, store it, or require an internet connection to use what you paid for.</p>
         </div>
@@ -473,32 +496,32 @@
 
       <div class="grid-3">
         <div class="card">
-          <div class="icon">📵</div>
+          <div class="icon"><i data-lucide="wifi-off"></i></div>
           <h3>Offline-first, always</h3>
           <p>Connectivity is a privilege, not a guarantee. Everything we build must work without it — in Kisumu, in Meru, on a matatu, anywhere.</p>
         </div>
         <div class="card">
-          <div class="icon">🔒</div>
+          <div class="icon"><i data-lucide="lock"></i></div>
           <h3>Privacy is non-negotiable</h3>
           <p>Your finances are your business. We don't collect, transmit, or sell your data. It lives on your device — and stays there.</p>
         </div>
         <div class="card">
-          <div class="icon">🇰🇪</div>
+          <div class="icon"><i data-lucide="flag"></i></div>
           <h3>Built for Kenya, not adapted</h3>
           <p>We design for M-Pesa, chamas, irregular income, and rural reality — not the other way around.</p>
         </div>
         <div class="card">
-          <div class="icon">🗣️</div>
+          <div class="icon"><i data-lucide="message-circle"></i></div>
           <h3>Plain language over jargon</h3>
           <p>No one should need an accounting degree to understand their own money. We explain everything in the language you speak.</p>
         </div>
         <div class="card">
-          <div class="icon">⚡</div>
-          <h3>One-time, lifetime, no strings</h3>
-          <p>Available monthly  subscriptions. No upsells. No hidden fees. You buy it once and it's yours — including future updates.</p>
+          <div class="icon"><i data-lucide="zap"></i></div>
+          <h3>Flexible pricing, no surprises</h3>
+          <p>Choose a one-time lifetime purchase or a low monthly subscription. No hidden fees, no upsells — you pay for what works for you.</p>
         </div>
         <div class="card">
-          <div class="icon">🤝</div>
+          <div class="icon"><i data-lucide="handshake"></i></div>
           <h3>Built with the community</h3>
           <p>Shop owners, teachers, farmers, and developers shape what we build. Our users are our co-founders.</p>
         </div>
@@ -538,7 +561,7 @@
           <div class="tl-dot"></div>
           <div class="tl-date">Today</div>
           <div class="tl-title">Growing across East Africa</div>
-          <div class="tl-desc">TRAVIS is now used by hundreds of Kenyans — shop owners, professionals, families, and chamas — with the same commitment: offline, private, one-time purchase.</div>
+          <div class="tl-desc">TRAVIS is now used by hundreds of Kenyans — shop owners, professionals, families, and chamas — with the same commitment: offline, private, and flexible pricing (one-time or monthly).</div>
         </div>
         <div class="tl-item">
           <div class="tl-dot"></div>
@@ -563,7 +586,7 @@
         </p>
         <ul class="hq-list">
           <li><span class="label">Company</span><span class="val">Travis Guardian</span></li>
-          <li><span class="label">HQ</span><span class="val">Nairobi, Kenya 🇰🇪</span></li>
+          <li><span class="label">HQ</span><span class="val">Nairobi, Kenya</span></li>
           <li><span class="label">Founded</span><span class="val">2025</span></li>
           <li><span class="label">Industry</span><span class="val">Financial Technology</span></li>
           <li><span class="label">Product</span><span class="val">TRAVIS — Financial Intelligence System</span></li>
@@ -573,7 +596,7 @@
 
       <div class="hq-map">
         <div>
-          <div class="pin">🇰🇪</div>
+          <div class="pin"><i data-lucide="map-pin"></i></div>
           <h3>Nairobi, Kenya</h3>
           <p>Building offline-first financial intelligence for East Africa.</p>
         </div>
@@ -623,14 +646,14 @@
         </div>
         <div class="footer-col">
           <h4>Legal</h4>
-          <a href="about.html">About<a>
+          <a href="about.html">About</a>
           <a href="terms.html">Terms</a>
           <a href="refund.html">Refunds</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -645,15 +668,18 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js', { scope: './' })
-        .then((reg) => console.log('[SW] Registered. Scope:', reg.scope))
-        .catch((err) => console.warn('[SW] Registration failed:', err));
-    });
-  }
-</script>
-             <script src="theme.js"></script> 
+  <script>
+    lucide.createIcons();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js', { scope: './' })
+          .then((reg) => console.log('[SW] Registered. Scope:', reg.scope))
+          .catch((err) => console.warn('[SW] Registration failed:', err));
+      });
+    }
+  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
