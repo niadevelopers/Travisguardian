@@ -28,6 +28,9 @@
   <link rel="icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <!-- Structured Data: ContactPage -->
   <script type="application/ld+json">
   {
@@ -202,10 +205,11 @@
     .method-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .method-card .icon {
       width: 46px; height: 46px; border-radius: 12px;
-      display: grid; place-items: center; font-size: 22px;
+      display: grid; place-items: center;
       background: rgba(15,181,166,.10); color: var(--teal);
       margin-bottom: 18px;
     }
+    .method-card .icon i { width: 22px; height: 22px; }
     .method-card h3 { font-size: 18px; color: var(--navy); margin-bottom: 6px; letter-spacing: -.01em; }
     .method-card .role {
       font-size: 12.5px; font-weight: 700; letter-spacing: .08em;
@@ -368,7 +372,9 @@
       margin-bottom: 8px;
       color: #fff;
       letter-spacing: -.01em;
+      display: flex; align-items: center; gap: 8px;
     }
+    .activation-callout h4 i { width: 18px; height: 18px; color: var(--teal); }
     .activation-callout p {
       color: rgba(255,255,255,.78);
       font-size: 14px;
@@ -412,6 +418,7 @@
       background: var(--navy);
       color: #fff;
     }
+    .social i { width: 18px; height: 18px; }
 
     /* Map block */
     .map-block {
@@ -421,7 +428,11 @@
       text-align: center;
       box-shadow: var(--shadow-sm);
     }
-    .map-block .pin { font-size: 48px; margin-bottom: 10px; }
+    .map-block .pin {
+      margin-bottom: 10px;
+      display: flex; justify-content: center;
+    }
+    .map-block .pin i { width: 48px; height: 48px; color: var(--teal); stroke-width: 1.6; }
     .map-block h4 { color: var(--navy); font-size: 18px; margin-bottom: 4px; }
     .map-block p { color: var(--text-muted); font-size: 14px; }
 
@@ -518,7 +529,7 @@
 
       <div class="grid-3">
         <div class="method-card">
-          <div class="icon">🛠️</div>
+          <div class="icon"><i data-lucide="wrench"></i></div>
           <h3>Support</h3>
           <div class="role">For TRAVIS users</div>
           <p>Installation, activation codes, data migration, bugs, or how-to questions.</p>
@@ -526,7 +537,7 @@
         </div>
 
         <div class="method-card">
-          <div class="icon">💼</div>
+          <div class="icon"><i data-lucide="briefcase"></i></div>
           <h3>Sales &amp; Bulk</h3>
           <div class="role">For chamas, SMEs &amp; orgs</div>
           <p>Bulk licensing, group purchases, invoicing, and partnership inquiries.</p>
@@ -534,7 +545,7 @@
         </div>
 
         <div class="method-card">
-          <div class="icon">🚀</div>
+          <div class="icon"><i data-lucide="rocket"></i></div>
           <h3>Careers</h3>
           <div class="role">For builders</div>
           <p>Engineering, design, finance, or growth — help us build Travis Guardian.</p>
@@ -603,11 +614,12 @@
         <h3>Other ways to reach us.</h3>
 
         <div class="activation-callout">
-          <h4>🔑 Need an activation code?</h4>
+          <h4><i data-lucide="key-round"></i> Need an activation code?</h4>
           <p>
             TRAVIS requires a one-time activation code issued by an administrator.
             Install the app, capture your device fingerprint, and send it to us with
-            your payment confirmation.
+            your payment confirmation. Plans start at KES 200/month (Personal) or
+            KES 250/month (Business), or a one-time KES 6,000 lifetime purchase.
           </p>
           <span class="code">Step 1: Install → Step 2: Copy fingerprint → Step 3: Email us</span>
         </div>
@@ -626,7 +638,7 @@
           <h4>Head Office</h4>
           <p>
             <strong>Travis Guardian</strong><br />
-            Nairobi, Kenya 🇰🇪<br />
+            Nairobi, Kenya<br />
             Building offline-first financial intelligence for East Africa.
           </p>
         </div>
@@ -642,8 +654,8 @@
         <div class="info-block">
           <h4>Follow Us</h4>
           <div class="socials">
-            <a href="https://x.com/niadevelopers" class="social" aria-label="X (Twitter)">𝕏</a>
-            <a href="https://wa.me/254140438390" class="social" aria-label="WhatsApp">💬</a>
+            <a href="https://x.com/niadevelopers" class="social" aria-label="X (Twitter)"><i data-lucide="twitter"></i></a>
+            <a href="https://wa.me/254140438390" class="social" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
           </div>
         </div>
       </div>
@@ -660,7 +672,7 @@
       </div>
 
       <div class="map-block">
-        <div class="pin">🇰🇪</div>
+        <div class="pin"><i data-lucide="map-pin"></i></div>
         <h4>Nairobi, Kenya</h4>
         <p>Travis Guardian HQ — serving all 47 counties and beyond.</p>
       </div>
@@ -674,7 +686,7 @@
         <h2>Ready to try TRAVIS?</h2>
         <p>
           You don't need to contact us to start. Launch the app now —
-          no internet, free mode availlable .
+          no internet, free mode available.
         </p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
           <a href="https://trv.co.ke" class="btn btn-teal" target="_blank" rel="noopener">Launch TRAVIS App →</a>
@@ -716,7 +728,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -761,15 +773,18 @@
       window.location.href = `mailto:${inbox}?subject=${subject}&body=${body}`;
     });
   </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js', { scope: './' })
-        .then((reg) => console.log('[SW] Registered. Scope:', reg.scope))
-        .catch((err) => console.warn('[SW] Registration failed:', err));
-    });
-  }
-</script>
-    <script src="theme.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js', { scope: './' })
+          .then((reg) => console.log('[SW] Registered. Scope:', reg.scope))
+          .catch((err) => console.warn('[SW] Registration failed:', err));
+      });
+    }
+  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
