@@ -7,7 +7,7 @@
   <title>TRAVIS — Financial Intelligence System | Travis Guardian</title>
 
   <meta name="google-adsense-account" content="ca-pub-1316754501583523">
-  <meta name="description" content="TRAVIS is a 100% offline financial intelligence system for Kenya. Double-entry accounting, M-Pesa tracking, AI advisory, and 30/60/90-day forecasting — one-time purchase, available monthly fees." />
+  <meta name="description" content="TRAVIS is a 100% offline financial intelligence system for Kenya. Double-entry accounting, M-Pesa tracking, AI advisory, and 30/60/90-day forecasting — one-time KES 6,000 or monthly plans from KES 200." />
   <meta name="keywords" content="TRAVIS app, offline finance app Kenya, M-Pesa tracker, SME accounting software Kenya, personal finance Kenya, double-entry bookkeeping app, financial forecasting Kenya" />
   <meta name="author" content="Travis Guardian" />
   <meta name="theme-color" content="#0B1F3A" />
@@ -15,7 +15,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="product" />
   <meta property="og:title" content="TRAVIS — Financial Intelligence System" />
-  <meta property="og:description" content="100% offline financial intelligence for Kenya. Business + Personal in one app. One-time purchase." />
+  <meta property="og:description" content="100% offline financial intelligence for Kenya. Business + Personal in one app. One-time KES 6,000 or monthly plans from KES 200." />
   <meta property="og:url" content="https://travisguardian.vercel.app/product.html" />
   <meta property="og:image" content="https://travisguardian.vercel.app/travis_192.png" />
   <meta property="og:site_name" content="Travis Guardian" />
@@ -28,6 +28,9 @@
   <link rel="icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="travis_192.png" />
 
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <!-- Structured Data: SoftwareApplication -->
   <script type="application/ld+json">
   {
@@ -39,13 +42,32 @@
     "operatingSystem": "Android, iOS, Windows, macOS, Web (PWA)",
     "url": "https://travis-three.vercel.app",
     "description": "TRAVIS is a 100% offline financial intelligence system built for Kenya. It combines double-entry accounting, M-Pesa tracking, AI advisory, and 30/60/90-day cash flow forecasting in one app.",
-    "offers": {
-      "@type": "Offer",
-      "price": "999",
-      "priceCurrency": "KES",
-      "availability": "https://schema.org/InStock",
-      "url": "https://travisguardian.vercel.app/pricing.html"
-    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Lifetime Access",
+        "price": "6000",
+        "priceCurrency": "KES",
+        "availability": "https://schema.org/InStock",
+        "url": "https://travisguardian.vercel.app/pricing.html"
+      },
+      {
+        "@type": "Offer",
+        "name": "Personal Monthly",
+        "price": "200",
+        "priceCurrency": "KES",
+        "availability": "https://schema.org/InStock",
+        "url": "https://travisguardian.vercel.app/pricing.html"
+      },
+      {
+        "@type": "Offer",
+        "name": "Business Monthly",
+        "price": "250",
+        "priceCurrency": "KES",
+        "availability": "https://schema.org/InStock",
+        "url": "https://travisguardian.vercel.app/pricing.html"
+      }
+    ],
     "publisher": {
       "@type": "Organization",
       "name": "Travis Guardian",
@@ -160,6 +182,7 @@
       padding: 6px 12px; border-radius: 999px;
       margin-bottom: 20px;
     }
+    .product-hero .eyebrow i { width: 14px; height: 14px; }
     .product-hero h1 {
       font-size: clamp(34px, 5vw, 54px);
       line-height: 1.06;
@@ -182,6 +205,7 @@
     }
     .product-hero .price-tag {
       display: inline-flex; align-items: center; gap: 10px;
+      flex-wrap: wrap;
       background: #fff;
       border: 1px solid var(--border);
       padding: 10px 16px;
@@ -196,6 +220,7 @@
       font-size: 11px; font-weight: 800; letter-spacing: .08em;
       padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
     }
+    .product-hero .price-tag .alt { color: var(--text-muted); font-size: 13.5px; }
 
     .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn {
@@ -235,7 +260,9 @@
       font-size: 11px; font-weight: 700; letter-spacing: .08em;
       color: var(--green); background: rgba(31,169,113,.10);
       padding: 4px 8px; border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
+    .app-mock .mock-header .status i { width: 10px; height: 10px; }
     .app-mock .mock-row {
       display: flex; justify-content: space-between;
       padding: 10px 0; border-bottom: 1px dashed var(--border);
@@ -279,7 +306,7 @@
     }
 
     .module-tag {
-      display: inline-block;
+      display: inline-flex; align-items: center; gap: 8px;
       font-size: 12px; font-weight: 700; letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--teal);
@@ -287,6 +314,7 @@
       padding: 5px 12px; border-radius: 999px;
       margin-bottom: 16px;
     }
+    .module-tag i { width: 14px; height: 14px; }
     .module h2 {
       font-size: clamp(24px, 3vw, 34px);
       letter-spacing: -.02em; font-weight: 800;
@@ -344,10 +372,11 @@
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .card .icon {
       width: 44px; height: 44px; border-radius: 10px;
-      display: grid; place-items: center; font-size: 20px;
+      display: grid; place-items: center;
       background: rgba(15,181,166,.10); color: var(--teal);
       margin-bottom: 16px;
     }
+    .card .icon i { width: 22px; height: 22px; }
     .card h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; letter-spacing: -.01em; }
     .card p { color: var(--text-muted); font-size: 15px; }
 
@@ -372,7 +401,11 @@
       transition: transform .18s ease, box-shadow .18s ease;
     }
     .device:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .device .icon { font-size: 28px; margin-bottom: 10px; }
+    .device .icon {
+      margin-bottom: 10px;
+      display: flex; justify-content: center;
+    }
+    .device .icon i { width: 28px; height: 28px; color: var(--teal); }
     .device h4 { font-size: 14px; color: var(--navy); font-weight: 700; }
     .device p { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
 
@@ -520,7 +553,7 @@
   <section class="product-hero">
     <div class="container product-hero-grid">
       <div>
-        <span class="eyebrow">🇰🇪 Flagship Product · v1.0</span>
+        <span class="eyebrow"><i data-lucide="map-pin"></i> Flagship Product · v1.0</span>
         <h1>TRAVIS — your <span class="accent">financial intelligence</span> system.</h1>
         <p class="lead">
           A 100% offline app that tracks every shilling, predicts your financial future,
@@ -528,10 +561,11 @@
         </p>
 
         <div class="price-tag">
-          <span class="badge">Launch</span>
-          <span><strong>KES 999</strong></span>
-          <span class="strike">KES 12,000/yr</span>
-          <span style="color:var(--text-muted);">· one-time, lifetime</span>
+          <span class="badge">v1.0</span>
+          <span><strong>KES 6,000</strong></span>
+          <span class="strike">KES 999</span>
+          <span class="alt">· one-time, lifetime</span>
+          <span class="alt">· or KES 200/mo Personal · KES 250/mo Business</span>
         </div>
 
         <div class="hero-ctas">
@@ -546,14 +580,14 @@
         <div class="mock-bar"><span></span><span></span><span></span></div>
         <div class="mock-header">
           <span class="title">TRAVIS · Dashboard</span>
-          <span class="status">● OFFLINE OK</span>
+          <span class="status"><i data-lucide="wifi-off"></i> OFFLINE OK</span>
         </div>
         <div class="mock-row"><span class="k">Business cashflow</span><span class="v green">+ KES 42,300</span></div>
         <div class="mock-row"><span class="k">Personal savings</span><span class="v">KES 128,500</span></div>
         <div class="mock-row"><span class="k">Predicted Q2 gap</span><span class="v gold">Week 3</span></div>
         <div class="mock-row"><span class="k">Savings opportunities</span><span class="v green">3 detected</span></div>
         <div class="mock-row"><span class="k">Internet required</span><span class="v">None</span></div>
-        <div class="mock-row"><span class="k">Monthly fees</span><span class="v">KES 0</span></div>
+        <div class="mock-row"><span class="k">Billing</span><span class="v">Lifetime or Monthly</span></div>
       </div>
     </div>
   </section>
@@ -573,7 +607,7 @@
       <!-- Business Module -->
       <div class="module">
         <div>
-          <span class="module-tag">🏢 Business Module</span>
+          <span class="module-tag"><i data-lucide="building-2"></i> Business Module</span>
           <h2>Built for entrepreneurs, shop owners, farmers &amp; SMEs.</h2>
           <p>
             Tracks your business income, expenses, debts, stock, and payroll. Understands
@@ -582,17 +616,17 @@
           </p>
           <ul>
             <li>Sales &amp; purchase transaction tracking</li>
-            <li>Automatic profit &amp; loss statements</li>
             <li>Creditor &amp; debtor management</li>
             <li>Inventory &amp; supplier payment monitoring</li>
             <li>Business cash flow forecasting (30/60/90 days)</li>
             <li>Invoice &amp; receipt management</li>
+            <li>Automatic profit margin insights</li>
             <li>No accounting degree required</li>
           </ul>
         </div>
         <div class="module-visual business">
           <h3>Business Account</h3>
-          <div class="sub">Cashflow, P&amp;L, and risk — at a glance.</div>
+          <div class="sub">Cashflow, margins, and risk — at a glance.</div>
           <div class="stat"><span class="label">Revenue (month)</span><span class="value">KES 184,200</span></div>
           <div class="stat"><span class="label">Expenses (month)</span><span class="value">KES 141,900</span></div>
           <div class="stat"><span class="label">Profit margin</span><span class="value">22.9%</span></div>
@@ -604,7 +638,7 @@
       <!-- Personal Module -->
       <div class="module reverse">
         <div>
-          <span class="module-tag">👤 Personal Module</span>
+          <span class="module-tag"><i data-lucide="user"></i> Personal Module</span>
           <h2>For anyone who wants control over their personal money.</h2>
           <p>
             Tracks salary, M-Pesa, side hustles, and all personal expenses. Helps you build
@@ -648,32 +682,32 @@
 
       <div class="grid-3">
         <div class="card">
-          <div class="icon">💡</div>
+          <div class="icon"><i data-lucide="lightbulb"></i></div>
           <h3>Smart spending advice</h3>
           <p>"Your food spend is 42% of income — here's how to cut it without starving."</p>
         </div>
         <div class="card">
-          <div class="icon">💰</div>
+          <div class="icon"><i data-lucide="piggy-bank"></i></div>
           <h3>Savings opportunities</h3>
           <p>"You can save KES 8,000 more each month by shifting these 3 habits."</p>
         </div>
         <div class="card">
-          <div class="icon">📉</div>
+          <div class="icon"><i data-lucide="trending-down"></i></div>
           <h3>Business diagnostics</h3>
           <p>"Your business profit margin dropped 15% — here's why, and what to fix first."</p>
         </div>
         <div class="card">
-          <div class="icon">🏦</div>
+          <div class="icon"><i data-lucide="landmark"></i></div>
           <h3>Loan prioritisation</h3>
           <p>"Based on your patterns, pay this loan first to save KES 12,000 in interest."</p>
         </div>
         <div class="card">
-          <div class="icon">📊</div>
+          <div class="icon"><i data-lucide="bar-chart-3"></i></div>
           <h3>Budget vs actual</h3>
           <p>See where you planned to spend vs where you actually spent — every month.</p>
         </div>
         <div class="card">
-          <div class="icon">🎯</div>
+          <div class="icon"><i data-lucide="target"></i></div>
           <h3>Goal roadmap</h3>
           <p>Personalised plan for school fees, plots, cars, or emergency funds.</p>
         </div>
@@ -696,32 +730,32 @@
 
       <div class="grid-3">
         <div class="card">
-          <div class="icon">🔮</div>
+          <div class="icon"><i data-lucide="crystal-ball"></i></div>
           <h3>30/60/90-day forecasts</h3>
           <p>Cash flow projections built from your actual income and spending patterns.</p>
         </div>
         <div class="card">
-          <div class="icon">🌦️</div>
+          <div class="icon"><i data-lucide="cloud-sun"></i></div>
           <h3>Seasonal revenue prediction</h3>
           <p>Know which months will be strong and which will be tight — plan ahead.</p>
         </div>
         <div class="card">
-          <div class="icon">🚨</div>
+          <div class="icon"><i data-lucide="siren"></i></div>
           <h3>Emergency fund alerts</h3>
           <p>Get warned when your buffer is thin, before an emergency becomes a crisis.</p>
         </div>
         <div class="card">
-          <div class="icon">🧪</div>
+          <div class="icon"><i data-lucide="flask-conical"></i></div>
           <h3>"What-if" scenario modelling</h3>
           <p>Test decisions — hire staff, buy stock, take a loan — before you commit.</p>
         </div>
         <div class="card">
-          <div class="icon">⏱️</div>
+          <div class="icon"><i data-lucide="timer"></i></div>
           <h3>Investment timing</h3>
           <p>Know the best months to expand, restock, or save based on your cycles.</p>
         </div>
         <div class="card">
-          <div class="icon">😴</div>
+          <div class="icon"><i data-lucide="moon"></i></div>
           <h3>Sleep better</h3>
           <p>No end-month surprises. No borrowing panic. Just ahead-of-time clarity.</p>
         </div>
@@ -740,27 +774,27 @@
 
       <div class="devices">
         <div class="device">
-          <div class="icon">🤖</div>
+          <div class="icon"><i data-lucide="smartphone"></i></div>
           <h4>Android</h4>
           <p>Phones &amp; tablets</p>
         </div>
         <div class="device">
-          <div class="icon">🍎</div>
+          <div class="icon"><i data-lucide="apple"></i></div>
           <h4>iPhone &amp; iPad</h4>
           <p>iOS 15+</p>
         </div>
         <div class="device">
-          <div class="icon">🪟</div>
+          <div class="icon"><i data-lucide="laptop"></i></div>
           <h4>Windows</h4>
           <p>Laptops &amp; PCs</p>
         </div>
         <div class="device">
-          <div class="icon">🖥️</div>
+          <div class="icon"><i data-lucide="monitor"></i></div>
           <h4>Mac</h4>
           <p>macOS</p>
         </div>
         <div class="device">
-          <div class="icon">🌐</div>
+          <div class="icon"><i data-lucide="globe"></i></div>
           <h4>Any Browser</h4>
           <p>PWA-capable</p>
         </div>
@@ -790,7 +824,7 @@
           <tbody>
             <tr><td>Works offline (no internet)</td><td class="yes">✔ Yes</td><td class="no">✘ No</td><td class="yes">✔ Yes</td></tr>
             <tr><td>AI financial predictions</td><td class="yes">✔ Yes</td><td class="some">~ Some</td><td class="no">✘ No</td></tr>
-            <tr><td>One-time purchase (no monthly)</td><td class="yes">✔ Yes</td><td class="no">✘ Monthly fees</td><td class="yes">✔ Yes</td></tr>
+            <tr><td>Lifetime purchase option</td><td class="yes">✔ Yes (KES 6,000)</td><td class="no">✘ Monthly fees only</td><td class="yes">✔ Yes</td></tr>
             <tr><td>No accounting knowledge needed</td><td class="yes">✔ Yes</td><td class="no">✘ Complex</td><td class="no">✘ Requires skills</td></tr>
             <tr><td>Business + Personal in one app</td><td class="yes">✔ Yes</td><td class="some">~ Separate apps</td><td class="no">✘ Manual split</td></tr>
             <tr><td>Personalised financial advice</td><td class="yes">✔ Yes</td><td class="some">~ Generic tips</td><td class="no">✘ No</td></tr>
@@ -841,7 +875,7 @@
         </div>
         <div class="review">
           <div class="stars">★★★★★</div>
-          <p>"One purchase. Two years of use. No fees. TRAVIS has saved me more than 10x what I paid for it. I recommended it to my entire chama. We all use it now."</p>
+          <p>"Lifetime purchase has been worth every shilling. TRAVIS has saved me more than 10x what I paid for it. I recommended it to my entire chama. We all use it now."</p>
           <div class="who"><strong>Kevin N.</strong>Nakuru · Entrepreneur</div>
         </div>
       </div>
@@ -897,7 +931,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2025 Travis Guardian. All rights reserved.</span>
-        <span>Made in Kenya 🇰🇪</span>
+        <span>Made in Kenya</span>
       </div>
     </div>
   </footer>
@@ -912,7 +946,9 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-
+  <script>
+    lucide.createIcons();
+  </script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -921,7 +957,7 @@
         .catch((err) => console.warn('[SW] Registration failed:', err));
     });
   }
-</script>
+  </script>
     <script src="theme.js"></script>
 </body>
 </html>
